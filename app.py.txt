@@ -1,0 +1,62 @@
+# Import PyMySQL and set it to work as MySQLdb
+import pymysql
+pymysql.install_as_MySQLdb()
+
+# Now we can safely import flask_mysqldb or flask_mysql
+from flask import Flask, render_template, request, redirect, url_for, flash
+from flask_mysqldb import MySQL
+from flask_bcrypt import Bcrypt
+from datetime import datetime
+
+app = Flask(__name__)
+
+# Configuration for MySQL Database
+app.config['MYSQL_HOST'] = 'localhost'  # or your MySQL server host
+app.config['MYSQL_USER'] = 'root'  # replace with your MySQL username
+app.config['MYSQL_PASSWORD'] = 'yourpassword'  # replace with your MySQL password
+app.config['MYSQL_DB'] = 'hotel_booking'  # replace with your database name
+
+mysql = MySQL(app)
+
+# Initialize Bcrypt for password hashing
+bcrypt = Bcrypt(app)
+
+# Secret key for session management and flash messages
+app.secret_key = 'your_secret_key'
+
+# Sample route
+@app.route('/')
+def index():
+    return render_template('index.html')
+
+# Example login route (Add actual login functionality as needed)
+@app.route('/login', methods=['POST', 'GET'])
+def login():
+    if request.method == 'POST':
+        username = request.form['username']
+        password = request.form['password']
+        
+        # Check user credentials in database (example, replace with actual query)
+        cursor = mysql.connection.cursor()
+        cursor.execute('SELECT * FROM users WHERE username = %s', [username])
+        user = cursor.fetchone()
+        
+        if user and bcrypt.check_password_hash(user[2], password):  # Assuming user[2] is the hashed password
+            flash('Login successful!', 'success')
+            return redirect(url_for('index'))
+        else:
+            flash('Invalid username or password', 'danger')
+            return redirect(url_for('login'))
+    return render_template('login.html')
+
+# Example route to show database records (add more functionality as needed)
+@app.route('/rooms')
+def rooms():
+    cursor = mysql.connection.cursor()
+    cursor.execute('SELECT * FROM rooms')  # Example query for rooms
+    rooms = cursor.fetchall()
+    return render_template('rooms.html', rooms=rooms)
+
+# Run the Flask application
+if __name__ == '__main__':
+    app.run(debug=True)

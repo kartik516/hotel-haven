@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Hotel Booking System</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="/">Home</a></li>
+                <li><a href="/login">Login</a></li>
+                <li><a href="/signup">Sign Up</a></li>
+                <li><a href="/rooms">View Rooms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Welcome to Our Hotel</h2>
+            <p>Your perfect stay is just a click away. Book now and enjoy a relaxing experience.</p>
+            <a href="/rooms" class="btn">Check Availability</a>
+        </div>
+    </section>
+
+    <section class="features">
+        <h2>Why Choose Us?</h2>
+        <div class="feature-box">
+            <div class="feature">
+                <h3>Comfortable Rooms</h3>
+                <p>We offer comfortable and well-furnished rooms with all the necessary amenities.</p>
+            </div>
+            <div class="feature">
+                <h3>Easy Booking</h3>
+                <p>Book your stay online in just a few clicks. It's quick and hassle-free!</p>
+            </div>
+            <div class="feature">
+                <h3>Great Location</h3>
+                <p>Our hotel is located in the heart of the city, close to popular attractions and restaurants.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="call-to-action">
+        <h2>Ready to Book?</h2>
+        <p>Start your journey with us today. Find the best rooms at the best prices.</p>
+        <a href="/rooms" class="btn">Book Now</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2024 Hotel Booking System</p>
+            <p><a href="#">Privacy Policy</a> | <a href="#">Terms of Service</a></p>
+        </div>
+    </footer>
+</body>
+</html>
